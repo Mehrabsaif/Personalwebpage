@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alex Chen — Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0C0F12;
+      --surface:  #141820;
+      --border:   #1E2530;
+      --text:     #E8EBF0;
+      --muted:    #6B7585;
+      --accent:   #5AFFA3;
+      --accent2:  #5AAEFF;
+      --danger:   #FF5A5A;
+      --mono:     'JetBrains Mono', monospace;
+      --sans:     'Space Grotesk', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 3rem;
+      background: rgba(12, 15, 18, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── Hero ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 3rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 30%, transparent 100%);
+      opacity: 0.4;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(90, 255, 163, 0.07) 0%, transparent 70%);
+      top: 10%; left: -10%;
+      pointer-events: none;
+    }
+
+    .hero-content { position: relative; max-width: 860px; }
+
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 32px; height: 1px;
+      background: var(--accent);
+    }
+
+    h1 {
+      font-size: clamp(3rem, 7vw, 6rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 520px;
+      line-height: 1.7;
+      margin-bottom: 3rem;
+    }
+
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.75rem;
+      border-radius: 6px;
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0C0F12;
+      border: 1px solid var(--accent);
+    }
+    .btn-primary:hover { background: #6FFFB3; transform: translateY(-1px); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--muted); transform: translateY(-1px); }
+
+    /* ── Section base ── */
+    section { padding: 6rem 3rem; }
+    .section-label {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    h2 {
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+    .section-intro {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 520px;
+      margin-bottom: 3.5rem;
+    }
+
+    /* ── About ── */
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+      max-width: 1000px;
+    }
+
+    .about-text p { color: var(--muted); line-height: 1.8; margin-bottom: 1rem; }
+    .about-text p strong { color: var(--text); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+
+    .skill-tag {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.6rem 0.9rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .skill-tag:hover { border-color: var(--accent); color: var(--text); }
+    .skill-tag .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* ── Projects ── */
+    #projects { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.75rem;
+      transition: border-color 0.2s, transform 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+    .project-card:hover { border-color: rgba(90,255,163,0.35); transform: translateY(-3px); }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+    }
+
+    .project-icon {
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+
+    .project-links { display: flex; gap: 0.5rem; }
+    .project-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-family: var(--mono);
+      padding: 0.25rem 0.6rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      transition: all 0.2s;
+    }
+    .project-link:hover { color: var(--accent); border-color: var(--accent); }
+
+    .project-card h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      flex: 1;
+      margin-bottom: 1.25rem;
+    }
+
+    .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .project-tag {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      padding: 0.2rem 0.55rem;
+      background: rgba(90, 255, 163, 0.07);
+      color: var(--accent);
+      border-radius: 4px;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── Experience ── */
+    .timeline { max-width: 700px; }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 2rem;
+      padding-bottom: 2.5rem;
+      position: relative;
+    }
+
+    .timeline-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 119px;
+      top: 28px;
+      bottom: 0;
+      width: 1px;
+      background: var(--border);
+    }
+
+    .timeline-date {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+      padding-top: 0.35rem;
+      text-align: right;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: 113px;
+      top: 8px;
+      width: 13px; height: 13px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid var(--accent);
+    }
+
+    .timeline-body h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.2rem; }
+    .timeline-body .company { font-size: 0.85rem; color: var(--accent2); margin-bottom: 0.6rem; font-family: var(--mono); }
+    .timeline-body p { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── Contact ── */
+    #contact { background: var(--surface); border-top: 1px solid var(--border); text-align: center; }
+    #contact h2 { margin-bottom: 0.75rem; }
+    #contact .section-intro { margin: 0 auto 2.5rem; }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--muted);
+      text-decoration: none;
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      padding: 0.65rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+    .contact-link:hover { color: var(--text); border-color: var(--muted); }
+
+    /* ── Footer ── */
+    footer {
+      padding: 2rem 3rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-eyebrow { animation: fadeUp 0.6s ease both; }
+    h1             { animation: fadeUp 0.6s 0.1s ease both; }
+    .hero-sub      { animation: fadeUp 0.6s 0.2s ease both; }
+    .hero-actions  { animation: fadeUp 0.6s 0.3s ease both; }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.25rem; }
+      section { padding: 4rem 1.5rem; }
+      .hero { padding: 7rem 1.5rem 4rem; }
+      .about-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .timeline-item { grid-template-columns: 80px 1fr; gap: 1rem; }
+      .timeline-item::after { left: 79px; }
+      .timeline-dot { left: 73px; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <span class="nav-logo">alex.chen</span>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Available for work · Remote-first</div>
+      <h1>Building software<br />that scales.</h1>
+      <p class="hero-sub">Full-stack engineer with 6 years designing and shipping systems that handle millions of requests. I care about clean architecture, fast feedback loops, and code other people can actually read.</p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">View my work ↓</a>
+        <a href="#contact" class="btn btn-ghost">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="section-label">// about</div>
+    <div class="about-inner">
+      <div class="about-text">
+        <h2>Who I am</h2>
+        <p>I'm Alex, a software engineer based in <strong>San Francisco</strong>. I specialize in building the kind of infrastructure that quietly makes everything else work — APIs, distributed systems, and the pipelines connecting them.</p>
+        <p>I've worked across early-stage startups and growth-stage companies, from solo contributor to leading teams of five. I'm most effective when I'm close to both the product and the people using it.</p>
+        <p>Outside of work: rock climbing, specialty coffee, and too many side projects that'll be open-sourced <em>any day now</em>.</p>
+      </div>
+      <div>
+        <p style="font-size:0.85rem;color:var(--muted);font-family:var(--mono);margin-bottom:1rem;">// tech I reach for</p>
+        <div class="skills-grid">
+          <div class="skill-tag"><span class="dot"></span>TypeScript</div>
+          <div class="skill-tag"><span class="dot"></span>Python</div>
+          <div class="skill-tag"><span class="dot"></span>Go</div>
+          <div class="skill-tag"><span class="dot"></span>React</div>
+          <div class="skill-tag"><span class="dot"></span>PostgreSQL</div>
+          <div class="skill-tag"><span class="dot"></span>Redis</div>
+          <div class="skill-tag"><span class="dot"></span>Kubernetes</div>
+          <div class="skill-tag"><span class="dot"></span>AWS</div>
+          <div class="skill-tag"><span class="dot"></span>GraphQL</div>
+          <div class="skill-tag"><span class="dot"></span>Docker</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="section-label">// projects</div>
+    <h2>Things I've built</h2>
+    <p class="section-intro">A few projects I'm proud of — a mix of work and open-source.</p>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon">⚡</div>
+          <div class="project-links">
+            <a href="#" class="project-link">GitHub</a>
+            <a href="#" class="project-link">Live ↗</a>
+          </div>
+        </div>
+        <h3>FluxQueue</h3>
+        <p>A lightweight, Redis-backed job queue for Node.js with built-in retries, priority lanes, and a real-time dashboard. Handles 50k+ jobs/min in production.</p>
+        <div class="project-tags">
+          <span class="project-tag">TypeScript</span>
+          <span class="project-tag">Redis</span>
+          <span class="project-tag">Node.js</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon">🔍</div>
+          <div class="project-links">
+            <a href="#" class="project-link">GitHub</a>
+          </div>
+        </div>
+        <h3>Loglens</h3>
+        <p>Structured log aggregation pipeline built on Kafka and ClickHouse. Ships with a query DSL and an alerting engine that integrates with PagerDuty and Slack.</p>
+        <div class="project-tags">
+          <span class="project-tag">Go</span>
+          <span class="project-tag">Kafka</span>
+          <span class="project-tag">ClickHouse</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon">🗄️</div>
+          <div class="project-links">
+            <a href="#" class="project-link">GitHub</a>
+            <a href="#" class="project-link">Docs ↗</a>
+          </div>
+        </div>
+        <h3>Synctable</h3>
+        <p>Zero-config database schema diffing and migration tool for Postgres. Compares two connection strings and generates safe, reversible SQL migrations.</p>
+        <div class="project-tags">
+          <span class="project-tag">Python</span>
+          <span class="project-tag">PostgreSQL</span>
+          <span class="project-tag">CLI</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience">
+    <div class="section-label">// experience</div>
+    <h2>Where I've worked</h2>
+    <p class="section-intro">Six years shipping production software across industries.</p>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-date">2022 — now</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-body">
+          <h3>Senior Software Engineer</h3>
+          <div class="company">Meridian Systems</div>
+          <p>Lead backend for the data platform team. Migrated a monolith to microservices, reducing p99 latency from 800ms to 120ms. Mentored three junior engineers.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">2020 — 2022</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-body">
+          <h3>Software Engineer</h3>
+          <div class="company">Parcel Labs (YC W20)</div>
+          <p>Employee #7. Built the real-time tracking API from scratch — grew to 2M daily active users. Introduced observability tooling that cut incident MTTR by 60%.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">2018 — 2020</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-body">
+          <h3>Software Engineer</h3>
+          <div class="company">Brickstone Financial</div>
+          <p>Full-stack development on the risk dashboard. Rebuilt the ETL pipeline in Python, cutting daily batch time from 4 hours to 22 minutes.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="section-label">// contact</div>
+    <h2>Let's talk</h2>
+    <p class="section-intro">I'm open to full-time roles, contract work, and interesting conversations about hard engineering problems.</p>
+    <div class="contact-links">
+      <a href="mailto:alex@example.com" class="contact-link">✉ alex@example.com</a>
+      <a href="#" class="contact-link">⇢ GitHub</a>
+      <a href="#" class="contact-link">⇢ LinkedIn</a>
+      <a href="#" class="contact-link">⇢ Resume PDF</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Alex Chen</span>
+    <span>Built with HTML &amp; care</span>
+  </footer>
+
+</body>
+</html>
